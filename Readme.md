@@ -11,3 +11,11 @@ docker run -it -v /data/work:/work linux-builder:latest bash
 The original linux source tree is massive (1.4 GB). `backup` directory contains the important files needed to restore the kernel from scrach if (or when) things go south.
 
 ## Notes
+Raspberry pi build notes from: https://www.raspberrypi.com/documentation/computers/linux_kernel.html
+```
+cd linux
+KERNEL=kernel_2712
+make ARCH=arm64 bcm2712_defconfig
+make ARCH=arm64 menuconfig
+make -j16 ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- all
+```
