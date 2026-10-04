@@ -18,4 +18,27 @@ KERNEL=kernel_2712
 make ARCH=arm64 bcm2712_defconfig
 make ARCH=arm64 menuconfig
 make -j16 ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- all
+make -j16 ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- modules_prepare
+```
+After building the Raspberry-pi kernel, this is how to load it on an existing Rpi board.
+These are the files we need to copy:
+```
+# First build out of tree modules and install in a temp directory
+make ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- INSTALL_MOD_PATH=/tmp/pi-modules modules_install
+# Copy these modules on raspberry pi
+cp -R /tmp/pi-modules/lib/modules/ /lib/modules/ #destination is in rpi
+```
+Copy the linux image
+```
+# Obviously back up the old kernel_2712.img first
+cp PATH_TO_LINUX/arch/arm64/boot/Image.gz /boot/firmware/kernel_2712.img #destination is in rpi
+```
+Copy device trees and overlays
+```
+cp -R PATH_TO_LINUX/arch/arm64/boot/dts/broadcom/*.dtb /boot/firmware/ #destination is in rpi
+cp -R PATH_TO_LINUX/arch/arm64/boot/dts/overlays/*.dtb* /boot/firmware/overlays/ #destination is in rpi
+```
+All done. Reboot
+```
+sudo reboot
 ```

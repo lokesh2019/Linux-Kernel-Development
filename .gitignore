@@ -1,2 +1,9 @@
 linux-6.1.25
 rpi_work
+book_code
+*.o
+*.ko
+*.order
+*.symvers
+*.cmd
+*.mod*
